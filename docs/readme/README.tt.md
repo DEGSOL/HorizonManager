@@ -45,15 +45,3 @@ Hovq SSH бармак эзен тикшерә һәм гадәттә VPS дагы
 
 1.0.1 APK бер үк сертификатлы 0.4.5–1.0.0 версияләре өстенә урнаштырыла; иске версияләргә чиста урнаштыру кирәк. 1.0.0/1.0.1 эчендә агент 0.1.26. Җирле һәм VPS күчермәләре аерым шифрлана; VPS күчермәсе тулы система образы түгел. 18777 портын интернетка ачма.
 
-## Җыю
-
-JDK 17 яки 21, Android SDK 36 һәм Build Tools 36.0.0 кирәк:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-Имза үзгәрүчәннәре: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[Архитектура](../../docs/ARCHITECTURE.md) · [Тестлар](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Тикшерү](../../docs/VERIFICATION.md)
