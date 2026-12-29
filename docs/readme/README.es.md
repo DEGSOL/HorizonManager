@@ -45,15 +45,4 @@ Activa **Ajustes → Interfaz → Notificaciones** y concede el permiso Android.
 
 El APK 1.0.1 se instala sobre 0.4.5–1.0.0 con el mismo certificado; las versiones anteriores requieren instalación limpia. El agente 0.1.26 está incluido en 1.0.0/1.0.1. Las copias locales y VPS son distintas y cifradas; la copia VPS no es una imagen completa. No expongas el puerto 18777.
 
-## Compilar
 
-JDK 17 o 21, Android SDK 36 y Build Tools 36.0.0:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-Variables de firma: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[Arquitectura](../../docs/ARCHITECTURE.md) · [Pruebas](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Verificación](../../docs/VERIFICATION.md)
