@@ -1,5 +1,16 @@
 # Hovq 1.0.1
 
+<p align="center">
+  <img src="hovq.png" width="180" alt="Hovq">
+</p>
+
+<p align="center">
+  <img src="feed.jpg" width="180" alt="Feed">
+  <img src="news_card.jpg" width="180" alt="News card">
+  <img src="mark.jpg" width="180" alt="Mark">
+  <img src="settings.jpg" width="180" alt="Settings">
+</p>
+
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · **Татарча**
 
 **Hovq** — үз VPS серверыңда [Horizon](https://github.com/Thysrael/Horizon) урнаштыру һәм идарә итү өчен Android кушымтасы. Ул SSH яки көйләнгән HTTPS аша тоташа, Horizon һәм идарә агентын урнаштыра яки булган агентка кушыла. Чыганакларны, AI эшкәртүен һәм профильләрне көйләргә, яңалыкларны кулдан яки расписание буенча җыярга мөмкин.
