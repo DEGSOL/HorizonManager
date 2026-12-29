@@ -49,15 +49,3 @@ Enable **Settings → Interface → Notifications** and grant Android permission
 
 The 1.0.1 APK can be installed over 0.4.5–1.0.0 signed with the same certificate; 0.4.4 and earlier require a clean install. App versions 1.0.0 and 1.0.1 bundle agent 0.1.26. Local-device and VPS backups are separate and encrypted. A VPS settings backup is not a full system image. Do not expose port 18777 publicly.
 
-## Build from source
-
-Use JDK 17 or 21, Android SDK 36 and Build Tools 36.0.0:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-For signing, set `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD` and `HM_RELEASE_KEY_PASSWORD`. Never commit keystores or secrets.
-
-[Architecture and API](../../docs/ARCHITECTURE.md) · [Testing](../../docs/TESTING.md) · [Upstream research](../../docs/UPSTREAM.md) · [Verification](../../docs/VERIFICATION.md)
