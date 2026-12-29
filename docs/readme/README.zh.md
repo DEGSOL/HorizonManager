@@ -44,15 +44,3 @@ Hovq 验证 SSH 指纹后，默认通过隧道访问 VPS 的 `127.0.0.1:18777`�
 
 1.0.1 APK 可覆盖安装在使用相同证书签名的 0.4.5–1.0.0 版本上；更早版本需要全新安装。1.0.0/1.0.1 内置代理 0.1.26。本地备份和 VPS 备份分别加密，VPS 备份不是完整系统镜像。不要公开 18777 端口。
 
-## 构建
-
-需要 JDK 17 或 21、Android SDK 36 和 Build Tools 36.0.0：
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-签名变量：`HM_RELEASE_KEYSTORE`、`HM_RELEASE_KEY_ALIAS`、`HM_RELEASE_STORE_PASSWORD`、`HM_RELEASE_KEY_PASSWORD`。
-
-[架构](../../docs/ARCHITECTURE.md) · [测试](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [验证](../../docs/VERIFICATION.md)
