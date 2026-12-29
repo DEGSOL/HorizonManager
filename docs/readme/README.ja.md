@@ -1,44 +1,58 @@
-# Hovq 0.6.5
+# Hovq 1.0.1
 
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **日本語** · [한국어](README.ko.md) · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
-Hovq は、専用の VPS に [Horizon](https://github.com/Thysrael/Horizon) をインストールして管理し、ニュースダイジェストを読むための Android アプリです。Horizon はサーバーで記事を収集して重複を取り除き、選択した AI モデルで評価と翻訳を行い、ダイジェストを作成します。
+**Hovq** は、自分の VPS に [Horizon](https://github.com/Thysrael/Horizon) をインストールして管理する Android アプリです。SSH または設定済み HTTPS で接続し、Horizon と管理エージェントをインストールするか、既存エージェントに接続します。ソース、AI 処理、プロファイルを設定し、手動またはスケジュールで収集して、ダイジェストを読めます。
 
-[署名済み APK をダウンロードしてリリースノートを読む](https://github.com/DEGSOL/HorizonManager/releases/latest)
+Horizon は VPS 上で記事を収集・評価・フィルタリングし、必要に応じて補足し、重複を除去して選択言語のニュースダイジェストを作成します。
 
-## 主な機能
+[APK をダウンロード](https://github.com/DEGSOL/HorizonManager/releases/latest) · [リリース一覧](https://github.com/DEGSOL/HorizonManager/releases)
 
-- RSS、Telegram、Reddit、Hacker News のソース、評価プロファイル、カバー画像、オンデマンドの情報補足。
-- 手動、曜日指定、または設定時刻からの等間隔実行。スケジュールは VPS 上で動作します。
-- 検索、フィルター、未読記事を備えたフィード、お気に入り、アーカイブ、ダウンロード済みダイジェストのオフライン閲覧。
-- 操作ログと、端末およびサーバーの設定の暗号化バックアップ。
+## 機能
 
-## インストールと最初のダイジェスト
+- VPS 管理：パスワード/鍵による SSH、SHA-256 フィンガープリント確認、エージェントのインストールと更新。
+- RSS、Telegram、Reddit、Hacker News などのソースと処理プロファイル。
+- AI プロバイダー、モデル、API キー、OpenRouter/UnoRouter カタログ、利用可能な場合の ChatGPT ログイン。
+- 手動/予約実行、フィード、アーカイブ、検索、フィルター、お気に入り、オフライン閲覧。
+- タスクログ、診断、利用統計、タスク停止、設定ロールバック、暗号化バックアップ。
 
-**インストールに必要なのは、Ubuntu Server 24.04 LTS または Debian 12 が動作し、SSH で接続できる自分の VPS です。** Hovq から接続し、インストールを確認します。Horizon、エージェント、必要な依存パッケージはアプリが自動的にインストールします。
+## 仕組み
 
-1. Android 8.0 以降に APK をインストールします。Ubuntu Server 24.04 LTS または Debian 12、systemd、SSH が動作し、OS のリポジトリ、GitHub、PyPI にアクセスできる VPS を用意します。インストーラーは、対応アーキテクチャ、最低 432 MiB の RAM、1.5 GiB の空き容量を確認します。収集や処理には追加のリソースが必要な場合があります。
-2. Hovq でサーバーを追加し、SSH パスワードまたは秘密鍵を指定して、VPS 事業者の管理画面でフィンガープリントを確認します。VPS の `127.0.0.1:18777` への SSH 転送を許可してください。インストールを確認し、必要なら sudo のパスワードを入力します。既存のエージェントにも接続できます。
-3. AI 設定でプロバイダー、モデル、API キーを設定します。OpenRouter と UnoRouter のモデル一覧はアプリで取得できます。ソースを追加し、処理プロファイルを選んで収集を開始します。
-4. フィードでダイジェストを開きます。ニュース設定でスケジュールとダイジェストの言語を選択できます。インターフェースとダイジェストは上記のすべての言語に対応しています。
+Hovq は SSH フィンガープリントを検証し、通常は VPS の `127.0.0.1:18777` へトンネル接続します。エージェントのポートを公開する必要はありません。エージェント（FastAPI/SQLite）は API、設定、秘密情報、ログ、タスクキュー、スケジュールを管理し、別 worker で Horizon を実行します。Hovq は完成したダイジェストを同期し、ページをキャッシュしてオフライン閲覧を可能にします。
 
-## 通知とアップデート
+## 要件とインストール
 
-**設定 → インターフェース → 通知**で新しいダイジェストの通知を有効にし、Android で許可します。Hovq は SSH または設定済みの HTTPS で VPS への直接接続を維持します。監視中は Android がサイレントなサービス通知を表示し、完成時には別の通知を表示します。接続が切れると Hovq は再接続して新しい号を確認します。
+- Android 8.0 以降。
+- Ubuntu Server 24.04 LTS または Debian 12、x86_64/ARM64、systemd、SSH の VPS。
+- OS リポジトリ、GitHub、PyPI へのアクセス。インストーラーは RAM 432 MiB 以上、空き容量 1.5 GiB 以上を確認しますが、性能を保証しません。
+- SSH トンネルなら Docker とドメインは不要です。
 
-同じ証明書で署名された Hovq 0.4.5〜0.6.1 には上書きインストールできます。0.4.4 以前では新規インストールが必要です。既存の VPS では、Hovq からエージェントを 0.1.21 に更新します。オンデマンドで補足する設定でも、表現の異なる記事が同じ出来事を扱っているか確認します。各プロファイルの重複排除設定は引き続き適用されます。
+1. [最新リリース](https://github.com/DEGSOL/HorizonManager/releases/latest)から APK をインストールします。
+2. Hovq で VPS のアドレス、SSH ポート、ユーザーを登録し、パスワードまたは秘密鍵を選択します。
+3. SSH SHA-256 フィンガープリントを VPS プロバイダーの管理画面と照合します。不明な鍵は承認しないでください。
+4. インストールを確認し、必要なら sudo パスワードを入力します。SFTP でファイルを転送し、systemd、Horizon、依存関係を設定します。SSH は `127.0.0.1:18777` への転送を許可する必要があります。既存エージェントにも接続できます。
+5. **設定 → AI 処理**でプロバイダーとモデルを選び、API キーを追加するか、利用可能な ChatGPT にログインします。保存済みモデルをテストします。
+6. **ニュースとソース**で RSS や Telegram などを追加し、プロファイルを選択します。
+7. 手動収集を開始し、ログの段階を確認して、完成した号をフィードで開きます。
+8. 曜日や間隔を設定します。スケジュールは VPS 上で動作するため、アプリを開いたままにする必要はありません。
 
-## ソースからビルド
+## AI、通知、バックアップ
 
-JDK 17 または 21、Android SDK 36、Build Tools 36.0.0 を使用します。SDK の場所は `ANDROID_HOME` または `android/local.properties` で指定します。
+記事テキストは詳細版または一文形式に設定できます。初回評価は最大 2,000 文字、補足は最大 8,000 文字です。トークン統計はプロバイダーが返した場合に表示されます。
+
+**設定 → インターフェース → 通知**を有効にし、Android で許可します。接続が切れると再接続し、WorkManager が予備チェックを行います。
+
+1.0.1 APK は同じ証明書の 0.4.5～1.0.0 に上書きできます。それ以前はクリーンインストールが必要です。1.0.0/1.0.1 にはエージェント 0.1.26 が含まれます。ローカルバックアップと VPS バックアップは別々で暗号化されています。VPS バックアップは完全なシステムイメージではありません。ポート 18777 を公開しないでください。
+
+## ビルド
+
+JDK 17 または 21、Android SDK 36、Build Tools 36.0.0 が必要です。
 
 ```bash
 cd android
 ./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
 ```
 
-署名済みのビルドでは、次の環境変数を設定します
+署名変数：`HM_RELEASE_KEYSTORE`、`HM_RELEASE_KEY_ALIAS`、`HM_RELEASE_STORE_PASSWORD`、`HM_RELEASE_KEY_PASSWORD`。
 
-`HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`
-
-[このリリースのアプリとエージェントのソース](https://github.com/DEGSOL/HorizonManager/tree/v0.6.5) · [アーキテクチャと API](https://github.com/DEGSOL/HorizonManager/blob/v0.6.5/docs/ARCHITECTURE.md) · [テスト](https://github.com/DEGSOL/HorizonManager/blob/v0.6.5/docs/TESTING.md)
+[アーキテクチャ](../../docs/ARCHITECTURE.md) · [テスト](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [検証](../../docs/VERIFICATION.md)

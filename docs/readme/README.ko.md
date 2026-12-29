@@ -1,44 +1,58 @@
-# Hovq 0.6.5
+# Hovq 1.0.1
 
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [日本語](README.ja.md) · **한국어** · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
-Hovq는 자신의 VPS에 [Horizon](https://github.com/Thysrael/Horizon)을 설치하고 관리하며 뉴스 다이제스트를 읽을 수 있는 Android 앱입니다. Horizon은 서버에서 기사를 수집하고 중복을 제거한 뒤 선택한 AI 모델로 평가와 번역을 수행하고 다이제스트를 작성합니다.
+**Hovq**는 개인 VPS에 [Horizon](https://github.com/Thysrael/Horizon)을 설치하고 관리하는 Android 앱입니다. SSH 또는 설정된 HTTPS로 서버에 연결해 Horizon과 관리 에이전트를 설치하거나 기존 에이전트에 연결합니다. 소스, AI 제공자와 처리 프로필을 설정하고 수동 또는 예약 수집을 실행하며 다이제스트를 읽을 수 있습니다.
 
-[서명된 APK 다운로드 및 릴리스 노트 보기](https://github.com/DEGSOL/HorizonManager/releases/latest)
+Horizon은 VPS에서 콘텐츠를 수집하고 평가·필터링하며 필요하면 보강하고 중복을 제거해 선택한 언어로 뉴스 다이제스트를 생성합니다.
 
-## 주요 기능
+[APK 다운로드](https://github.com/DEGSOL/HorizonManager/releases/latest) · [전체 릴리스](https://github.com/DEGSOL/HorizonManager/releases)
 
-- RSS, Telegram, Reddit, Hacker News 소스, 평가 프로필, 표지 이미지, 요청 시 기사 보강.
-- 수동 실행, 요일별 실행, 또는 지정한 시작 시각부터 일정한 간격으로 실행. 예약은 VPS에서 동작합니다.
-- 검색, 필터와 읽지 않은 기사를 표시하는 피드, 즐겨찾기, 보관함, 다운로드한 다이제스트의 오프라인 읽기.
-- 활동 로그와 휴대전화 및 서버 설정의 암호화 백업.
+## 기능
 
-## 설치 및 첫 다이제스트
+- VPS 관리: 비밀번호/키 SSH, SHA-256 지문 확인, 에이전트 설치 및 업데이트.
+- RSS, Telegram, Reddit, Hacker News 등의 소스와 처리 프로필.
+- AI 제공자, 모델, API 키, OpenRouter/UnoRouter 카탈로그, 계정에서 지원할 경우 ChatGPT 로그인.
+- 수동 또는 예약 실행, 피드, 보관함, 검색, 필터, 즐겨찾기 및 오프라인 읽기.
+- 작업 로그, 진단, 제공되는 토큰 통계, 작업 취소, 설정 롤백 및 암호화 백업.
 
-**설치에는 Ubuntu Server 24.04 LTS 또는 Debian 12를 실행하고 SSH로 접속할 수 있는 VPS만 있으면 됩니다.** Hovq에서 연결하고 설치를 확인하면 앱이 Horizon, 에이전트, 필요한 종속성을 자동으로 설치합니다.
+## 작동 방식
 
-1. Android 8.0 이상에서 APK를 설치합니다. Ubuntu Server 24.04 LTS 또는 Debian 12, systemd, SSH를 지원하고 OS 저장소, GitHub, PyPI에 접속 가능한 VPS를 준비합니다. 설치 프로그램은 아키텍처, 최소 432 MiB의 RAM과 1.5 GiB의 여유 공간을 확인합니다. 수집과 처리에는 더 많은 리소스가 필요할 수 있습니다.
-2. Hovq에 서버를 추가하고 SSH 비밀번호나 개인 키를 지정한 뒤 공급업체 콘솔에서 지문을 확인합니다. SSH에서 VPS의 `127.0.0.1:18777`로 포워딩할 수 있어야 합니다. 설치를 확인하고 필요하면 sudo 비밀번호를 입력합니다. 기존 에이전트에도 연결할 수 있습니다.
-3. AI 설정에서 공급업체, 모델, API 키를 지정합니다. OpenRouter와 UnoRouter의 모델 목록은 앱에서 불러올 수 있습니다. 소스를 추가하고 처리 프로필을 선택한 다음 수집을 시작합니다.
-4. 피드에서 다이제스트를 엽니다. 뉴스 설정에서 일정과 다이제스트 언어를 선택할 수 있습니다. 인터페이스와 다이제스트는 위에 나열된 모든 언어를 지원합니다.
+Hovq는 SSH 지문을 확인한 뒤 기본적으로 VPS의 `127.0.0.1:18777`로 터널링하므로 에이전트 포트를 인터넷에 공개하지 않습니다. 에이전트(FastAPI/SQLite)는 API, 설정, 비밀 정보, 로그, 작업 대기열과 일정을 관리하고 별도 worker에서 Horizon을 실행합니다. Hovq는 완료된 다이제스트를 동기화하고 오프라인 읽기를 위해 페이지를 캐시합니다.
 
-## 알림 및 업데이트
+## 요구 사항 및 설치
 
-**설정 → 인터페이스 → 알림**에서 새 다이제스트 알림을 켜고 Android에서 허용합니다. Hovq는 SSH 또는 설정된 HTTPS로 VPS와 직접 연결을 유지합니다. 모니터링 중에는 Android에서 무음 서비스 알림이 표시되고, 다이제스트가 준비되면 별도 알림이 도착합니다. 연결이 끊기면 다시 연결해 새 발행물이 있는지 확인합니다.
+- Android 8.0 이상.
+- Ubuntu Server 24.04 LTS 또는 Debian 12 VPS, x86_64/ARM64, systemd 및 SSH.
+- OS 저장소, GitHub, PyPI 접근. 설치 프로그램은 RAM 432 MiB 이상과 여유 공간 1.5 GiB 이상을 확인하지만 성능을 보장하지는 않습니다.
+- SSH 터널 사용 시 Docker와 도메인은 필요하지 않습니다.
 
-동일한 인증서로 서명된 Hovq 0.4.5–0.6.4 위에 APK를 설치할 수 있습니다. 0.4.4 이하에서는 새로 설치해야 합니다. 기존 VPS는 Hovq에서 에이전트를 0.1.21로 업데이트합니다. 요청 시 보강 모드에서도 표현이 다른 기사가 같은 사건을 다루는지 확인합니다. 각 프로필의 주제 중복 제거 설정은 계속 적용됩니다.
+1. [최신 릴리스](https://github.com/DEGSOL/HorizonManager/releases/latest)에서 APK를 설치합니다.
+2. Hovq에 VPS 주소, SSH 포트, 사용자 이름을 입력하고 비밀번호 또는 개인 키를 선택합니다.
+3. SSH SHA-256 지문을 VPS 제공업체 패널과 비교합니다. 알 수 없는 지문은 승인하지 마세요.
+4. 설치를 확인하고 필요한 경우 sudo 비밀번호를 입력합니다. SFTP로 파일을 전송하고 systemd, Horizon 및 종속성을 설정합니다. SSH는 `127.0.0.1:18777` 포워딩을 허용해야 합니다. 기존 에이전트에도 연결할 수 있습니다.
+5. **설정 → AI 처리**에서 제공자와 모델을 선택하고 API 키를 추가하거나 사용 가능한 ChatGPT 로그인을 진행한 뒤 모델을 테스트합니다.
+6. **뉴스 및 소스**에서 RSS 또는 Telegram 등을 추가하고 프로필을 선택합니다.
+7. 수동 수집을 실행하고 로그에서 진행 단계를 확인한 뒤 완료된 다이제스트를 피드에서 엽니다.
+8. 요일 또는 간격을 설정합니다. 일정은 VPS에서 실행되므로 앱을 열어 둘 필요가 없습니다.
 
-## 소스에서 빌드
+## AI, 알림 및 백업
 
-JDK 17 또는 21, Android SDK 36 및 Build Tools 36.0.0을 사용합니다. `ANDROID_HOME` 또는 `android/local.properties`에 SDK 위치를 설정합니다.
+기사 텍스트는 상세 형식 또는 한 문장 형식으로 설정할 수 있습니다. 초기 평가는 최대 2,000자, 보강은 최대 8,000자를 사용합니다. 토큰 통계는 제공자가 반환할 때 표시됩니다.
+
+**설정 → 인터페이스 → 알림**을 켜고 Android 권한을 허용합니다. 연결이 끊기면 Hovq가 재연결하고 WorkManager가 대체 확인을 수행합니다.
+
+1.0.1 APK는 동일 인증서의 0.4.5–1.0.0 위에 설치할 수 있으며 이전 버전은 새로 설치해야 합니다. 1.0.0/1.0.1에는 에이전트 0.1.26이 포함됩니다. 로컬 백업과 VPS 백업은 별도로 암호화되며 VPS 백업은 전체 시스템 이미지가 아닙니다. 18777 포트를 공개하지 마세요.
+
+## 빌드
+
+JDK 17 또는 21, Android SDK 36, Build Tools 36.0.0:
 
 ```bash
 cd android
 ./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
 ```
 
-서명된 APK를 만들려면 다음 환경 변수를 설정합니다
+서명 변수: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
 
-`HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`
-
-[이 릴리스의 앱 및 에이전트 소스](https://github.com/DEGSOL/HorizonManager/tree/v0.6.5) · [아키텍처 및 API](https://github.com/DEGSOL/HorizonManager/blob/v0.6.5/docs/ARCHITECTURE.md) · [테스트](https://github.com/DEGSOL/HorizonManager/blob/v0.6.5/docs/TESTING.md)
+[아키텍처](../../docs/ARCHITECTURE.md) · [테스트](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [검증](../../docs/VERIFICATION.md)
