@@ -1,5 +1,16 @@
 # Hovq 1.0.1
 
+<p align="center">
+  <img src="hovq.png" width="180" alt="Hovq">
+</p>
+
+<p align="center">
+  <img src="feed.jpg" width="180" alt="Feed">
+  <img src="news_card.jpg" width="180" alt="News card">
+  <img src="mark.jpg" width="180" alt="Mark">
+  <img src="settings.jpg" width="180" alt="Settings">
+</p>
+
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
 **Hovq** es una aplicación Android para instalar y administrar [Horizon](https://github.com/Thysrael/Horizon) en tu VPS. Se conecta por SSH o HTTPS configurado, instala Horizon y el agente o se conecta a uno existente. Permite configurar fuentes e IA, ejecutar recopilaciones manualmente o con horario y leer resúmenes.
