@@ -44,15 +44,3 @@ Hovq는 SSH 지문을 확인한 뒤 기본적으로 VPS의 `127.0.0.1:18777`로 
 
 1.0.1 APK는 동일 인증서의 0.4.5–1.0.0 위에 설치할 수 있으며 이전 버전은 새로 설치해야 합니다. 1.0.0/1.0.1에는 에이전트 0.1.26이 포함됩니다. 로컬 백업과 VPS 백업은 별도로 암호화되며 VPS 백업은 전체 시스템 이미지가 아닙니다. 18777 포트를 공개하지 마세요.
 
-## 빌드
-
-JDK 17 또는 21, Android SDK 36, Build Tools 36.0.0:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-서명 변수: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[아키텍처](../../docs/ARCHITECTURE.md) · [테스트](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [검증](../../docs/VERIFICATION.md)
