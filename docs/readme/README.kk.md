@@ -45,15 +45,3 @@ Hovq SSH саусақтаңбасын тексеріп, әдетте VPS іші�
 
 1.0.1 APK бір сертификатпен қол қойылған 0.4.5–1.0.0 үстіне орнатылады; ескі нұсқаларға таза орнату керек. 1.0.0/1.0.1 агенті — 0.1.26. Жергілікті және VPS көшірмелері бөлек шифрланады; VPS көшірмесі толық жүйе бейнесі емес. 18777 портын интернетке ашпаңыз.
 
-## Құрастыру
-
-JDK 17 немесе 21, Android SDK 36 және Build Tools 36.0.0 қажет:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-Қолтаңба айнымалылары: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[Архитектура](../../docs/ARCHITECTURE.md) · [Тесттер](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Тексеру](../../docs/VERIFICATION.md)
