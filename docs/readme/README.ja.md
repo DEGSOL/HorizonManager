@@ -44,15 +44,3 @@ Hovq は SSH フィンガープリントを検証し、通常は VPS の `127.0.
 
 1.0.1 APK は同じ証明書の 0.4.5～1.0.0 に上書きできます。それ以前はクリーンインストールが必要です。1.0.0/1.0.1 にはエージェント 0.1.26 が含まれます。ローカルバックアップと VPS バックアップは別々で暗号化されています。VPS バックアップは完全なシステムイメージではありません。ポート 18777 を公開しないでください。
 
-## ビルド
-
-JDK 17 または 21、Android SDK 36、Build Tools 36.0.0 が必要です。
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-署名変数：`HM_RELEASE_KEYSTORE`、`HM_RELEASE_KEY_ALIAS`、`HM_RELEASE_STORE_PASSWORD`、`HM_RELEASE_KEY_PASSWORD`。
-
-[アーキテクチャ](../../docs/ARCHITECTURE.md) · [テスト](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [検証](../../docs/VERIFICATION.md)
