@@ -1,5 +1,16 @@
 # Hovq 1.0.1
 
+<p align="center">
+  <img src="hovq.png" width="180" alt="Hovq">
+</p>
+
+<p align="center">
+  <img src="feed.jpg" width="180" alt="Feed">
+  <img src="news_card.jpg" width="180" alt="News card">
+  <img src="mark.jpg" width="180" alt="Mark">
+  <img src="settings.jpg" width="180" alt="Settings">
+</p>
+
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [日本語](README.ja.md) · **한국어** · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
 **Hovq**는 개인 VPS에 [Horizon](https://github.com/Thysrael/Horizon)을 설치하고 관리하는 Android 앱입니다. SSH 또는 설정된 HTTPS로 서버에 연결해 Horizon과 관리 에이전트를 설치하거나 기존 에이전트에 연결합니다. 소스, AI 제공자와 처리 프로필을 설정하고 수동 또는 예약 수집을 실행하며 다이제스트를 읽을 수 있습니다.
