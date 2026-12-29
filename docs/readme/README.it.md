@@ -45,15 +45,3 @@ Attiva **Impostazioni → Interfaccia → Notifiche** e concedi il permesso Andr
 
 L’APK 1.0.1 si installa sopra 0.4.5–1.0.0 con lo stesso certificato; le versioni precedenti richiedono un’installazione pulita. L’agente 0.1.26 è incluso in 1.0.0/1.0.1. I backup locali e VPS sono separati e cifrati; il backup VPS non è un’immagine completa. Non esporre la porta 18777.
 
-## Compilazione
-
-JDK 17 o 21, Android SDK 36 e Build Tools 36.0.0:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-Variabili firma: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[Architettura](../../docs/ARCHITECTURE.md) · [Test](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Verifica](../../docs/VERIFICATION.md)
