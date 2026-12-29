@@ -1,5 +1,16 @@
 # Hovq 1.0.1
 
+<p align="center">
+  <img src="hovq.png" width="180" alt="Hovq">
+</p>
+
+<p align="center">
+  <img src="feed.jpg" width="180" alt="Feed">
+  <img src="news_card.jpg" width="180" alt="News card">
+  <img src="mark.jpg" width="180" alt="Mark">
+  <img src="settings.jpg" width="180" alt="Settings">
+</p>
+
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **简体中文** · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
 **Hovq** 是一款 Android 应用，用于在自己的 VPS 上安装和管理 [Horizon](https://github.com/Thysrael/Horizon)。它通过 SSH 或已配置的 HTTPS 连接服务器，安装 Horizon 和管理代理，或连接已有代理。用户可配置信息源、AI 服务和处理配置文件，手动或定时采集新闻并阅读摘要。
