@@ -1,44 +1,59 @@
-# Hovq 0.6.5
+# Hovq 1.0.1
 
 [Русский](../../README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
-Hovq es una aplicación para Android que permite instalar y administrar [Horizon](https://github.com/Thysrael/Horizon) en tu propio VPS y leer resúmenes de noticias. Horizon recopila artículos en el servidor, elimina duplicados y usa el modelo de IA elegido para evaluarlos, traducirlos y preparar cada edición.
+**Hovq** es una aplicación Android para instalar y administrar [Horizon](https://github.com/Thysrael/Horizon) en tu VPS. Se conecta por SSH o HTTPS configurado, instala Horizon y el agente o se conecta a uno existente. Permite configurar fuentes e IA, ejecutar recopilaciones manualmente o con horario y leer resúmenes.
 
-[Descargar el APK firmado y ver las notas de la versión](https://github.com/DEGSOL/HorizonManager/releases/latest)
+Horizon recopila contenido en el VPS, lo evalúa y filtra, lo amplía cuando hace falta, elimina duplicados y genera resúmenes en el idioma elegido.
+
+[Descargar APK](https://github.com/DEGSOL/HorizonManager/releases/latest) · [Versiones](https://github.com/DEGSOL/HorizonManager/releases)
 
 ## Funciones
 
-- Fuentes RSS, Telegram, Reddit y Hacker News, perfiles de evaluación, imágenes de portada y ampliación de artículos a petición.
-- Ejecución manual, por días de la semana o a intervalos fijos desde una hora elegida. La programación se ejecuta en el VPS.
-- Feed con búsqueda, filtros y artículos sin leer, favoritos, archivo y ediciones descargadas para leer sin conexión.
-- Registro de actividad y copias de seguridad cifradas de los ajustes del teléfono y del servidor.
+- Administración VPS: SSH con contraseña o clave, verificación de huella SHA-256, instalación y actualización del agente.
+- Fuentes RSS, Telegram, Reddit, Hacker News y perfiles de procesamiento.
+- Proveedores IA, modelos, claves API, catálogos OpenRouter/UnoRouter e inicio de sesión ChatGPT si está disponible.
+- Ejecución manual o programada, feed, archivo, búsqueda, filtros, favoritos y lectura sin conexión.
+- Registro de tareas, diagnóstico, estadísticas de tokens si se reciben, cancelación y reversión de configuración.
+- Copias cifradas de los datos locales y de la configuración VPS.
 
-## Instalación y primer resumen
+## Cómo funciona
 
-**Para la instalación basta con un VPS propio con Ubuntu Server 24.04 LTS o Debian 12 y acceso SSH.** Conéctate desde Hovq y confirma la instalación. La aplicación instala automáticamente Horizon, su agente y las dependencias necesarias.
+Hovq verifica la huella SSH y normalmente crea un túnel a `127.0.0.1:18777` en el VPS; el puerto del agente no queda expuesto. El agente (FastAPI/SQLite) gestiona API, secretos, registros, cola y programación, y ejecuta Horizon en un worker separado. Hovq sincroniza resúmenes y guarda páginas para leer sin conexión. HTTPS requiere tu propio proxy inverso y TLS.
 
-1. Instala el APK en Android 8.0 o posterior. Prepara un VPS con Ubuntu Server 24.04 LTS o Debian 12, systemd, SSH y acceso a los repositorios del sistema, GitHub y PyPI. El instalador comprueba la arquitectura, un mínimo de 432 MiB de RAM y 1,5 GiB de espacio libre. La recopilación y el procesamiento pueden requerir más recursos.
-2. Añade el servidor en Hovq, introduce la contraseña SSH o elige una clave privada y verifica la huella en el panel del proveedor. SSH debe permitir el reenvío a `127.0.0.1:18777` en el VPS. Confirma la instalación e indica la contraseña de sudo si se solicita. También puedes conectar un agente existente sin reinstalarlo.
-3. Configura el proveedor de IA, el modelo y la clave API. Para OpenRouter y UnoRouter puedes cargar el catálogo de modelos en la aplicación. Añade una fuente, elige un perfil de procesamiento e inicia la recopilación.
-4. Abre el resumen en el feed. Elige la programación y el idioma del resumen en los ajustes de noticias. La interfaz y los resúmenes admiten todos los idiomas enumerados arriba.
+## Requisitos e instalación
 
-## Notificaciones y actualizaciones
+- Android 8.0 o posterior.
+- VPS Ubuntu Server 24.04 LTS o Debian 12, x86_64/ARM64, systemd y SSH.
+- Acceso a repositorios del sistema, GitHub y PyPI. El instalador comprueba al menos 432 MiB RAM y 1,5 GiB libres; no garantiza el rendimiento.
+- Docker y dominio no son necesarios con el túnel SSH.
 
-Activa las notificaciones en **Ajustes → Interfaz → Notificaciones** y autorízalas en Android. Hovq mantiene una conexión directa con el VPS por SSH o HTTPS configurado. Android muestra una notificación silenciosa del servicio durante la supervisión. Recibirás un aviso aparte cuando haya un resumen listo. Si se pierde la conexión, Hovq vuelve a conectarse y comprueba si hay una nueva edición.
+1. Instala el APK desde la [última versión](https://github.com/DEGSOL/HorizonManager/releases/latest).
+2. Añade el VPS en Hovq con dirección, puerto SSH y usuario; elige contraseña o clave privada.
+3. Compara la huella SHA-256 SSH con la del panel del proveedor. No aceptes huellas desconocidas.
+4. Confirma la instalación e introduce sudo si se solicita. Hovq transfiere archivos por SFTP y configura systemd, Horizon y dependencias. SSH debe permitir el reenvío a `127.0.0.1:18777`. Puedes conectar un agente existente sin reinstalar.
+5. En **Ajustes → Procesamiento de IA**, elige proveedor y modelo, añade la clave API o inicia sesión en ChatGPT si tu cuenta tiene acceso. Prueba el modelo guardado.
+6. Añade una fuente en **Noticias y fuentes**, elige un perfil e inicia la recopilación.
+7. Consulta las etapas en el registro y abre el resumen terminado en el Feed.
+8. Configura días o intervalos: la programación se ejecuta en el VPS aunque la app esté cerrada.
 
-El APK se instala sobre Hovq 0.4.5–0.6.4 con el mismo certificado. Las versiones 0.4.4 y anteriores requieren una instalación limpia. Desde Hovq, actualiza el agente del VPS a 0.1.21. Detecta publicaciones sobre el mismo evento aunque la redacción difiera, incluso con el enriquecimiento bajo demanda. Se respeta el ajuste de deduplicación temática de cada perfil.
+## IA, notificaciones y copias
 
-## Compilar desde el código fuente
+Los perfiles permiten texto detallado o de una frase. La evaluación utiliza hasta 2.000 caracteres y la ampliación hasta 8.000. Las estadísticas de tokens solo aparecen si el proveedor las devuelve.
 
-Usa JDK 17 o 21, Android SDK 36 y Build Tools 36.0.0. Indica la ruta del SDK mediante `ANDROID_HOME` o `android/local.properties`.
+Activa **Ajustes → Interfaz → Notificaciones** y concede el permiso Android. Hovq se reconecta si se pierde la conexión; WorkManager realiza comprobaciones de respaldo.
+
+El APK 1.0.1 se instala sobre 0.4.5–1.0.0 con el mismo certificado; las versiones anteriores requieren instalación limpia. El agente 0.1.26 está incluido en 1.0.0/1.0.1. Las copias locales y VPS son distintas y cifradas; la copia VPS no es una imagen completa. No expongas el puerto 18777.
+
+## Compilar
+
+JDK 17 o 21, Android SDK 36 y Build Tools 36.0.0:
 
 ```bash
 cd android
 ./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
 ```
 
-Para generar un APK firmado, configura
+Variables de firma: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
 
-`HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`
-
-[Código de la aplicación y del agente de esta versión](https://github.com/DEGSOL/HorizonManager/tree/v0.6.5) · [Arquitectura y API](https://github.com/DEGSOL/HorizonManager/blob/v0.6.5/docs/ARCHITECTURE.md) · [Pruebas](https://github.com/DEGSOL/HorizonManager/blob/v0.6.5/docs/TESTING.md)
+[Arquitectura](../../docs/ARCHITECTURE.md) · [Pruebas](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Verificación](../../docs/VERIFICATION.md)
