@@ -45,15 +45,3 @@ Benachrichtigungen unter **Einstellungen → Oberfläche → Benachrichtigungen*
 
 Hovq 1.0.1 kann mit gleichem Zertifikat über 0.4.5–1.0.0 installiert werden; ältere Versionen benötigen eine Neuinstallation. App 1.0.0/1.0.1 enthält Agent 0.1.26. Lokale und VPS-Backups sind getrennt und verschlüsselt; das VPS-Backup ist kein vollständiges Systemabbild. Port 18777 nicht öffentlich freigeben.
 
-## Quellcode
-
-JDK 17 oder 21, Android SDK 36 und Build Tools 36.0.0:
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-Signaturvariablen: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[Architektur](../../docs/ARCHITECTURE.md) · [Tests](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Prüfung](../../docs/VERIFICATION.md)
