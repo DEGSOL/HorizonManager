@@ -45,15 +45,3 @@ Activez **Paramètres → Interface → Notifications** et autorisez Android. Ho
 
 L’APK 1.0.1 s’installe sur 0.4.5–1.0.0 avec le même certificat ; les versions antérieures exigent une installation propre. L’agent 0.1.26 est fourni avec 1.0.0/1.0.1. Les sauvegardes locales et VPS sont distinctes et chiffrées ; la sauvegarde VPS n’est pas une image complète. N’exposez pas le port 18777.
 
-## Compiler
-
-JDK 17 ou 21, Android SDK 36 et Build Tools 36.0.0 :
-
-```bash
-cd android
-./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
-```
-
-Variables de signature : `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
-
-[Architecture](../../docs/ARCHITECTURE.md) · [Tests](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Vérification](../../docs/VERIFICATION.md)
