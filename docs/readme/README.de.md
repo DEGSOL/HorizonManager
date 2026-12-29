@@ -1,44 +1,59 @@
-# Hovq 0.5.9
+# Hovq 1.0.1
 
 [Русский](../../README.md) · [English](README.en.md) · **Deutsch** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
 
-Hovq ist eine Android-App, mit der Sie [Horizon](https://github.com/Thysrael/Horizon) auf Ihrem eigenen VPS installieren und verwalten sowie Nachrichtenausgaben lesen können. Horizon sammelt Artikel auf dem Server, entfernt Dubletten und nutzt das gewählte KI-Modell für Bewertung, Übersetzung und Erstellung der Ausgabe.
+**Hovq** ist eine Android-App zur Installation und Verwaltung von [Horizon](https://github.com/Thysrael/Horizon) auf einem eigenen VPS. Sie verbindet sich per SSH oder eingerichtetem HTTPS, installiert Horizon und den Agenten oder verbindet sich mit einem vorhandenen Agenten. Quellen, KI-Anbieter und Profile lassen sich konfigurieren; Sammlungen können manuell oder nach Zeitplan laufen.
 
-[Signierte APK herunterladen und Versionshinweise lesen](https://github.com/DEGSOL/HorizonManager/releases/latest)
+Horizon sammelt Inhalte auf dem VPS, bewertet und filtert sie, ergänzt sie bei Bedarf, entfernt Duplikate und erstellt Ausgaben in der gewählten Sprache.
+
+[APK herunterladen](https://github.com/DEGSOL/HorizonManager/releases/latest) · [Alle Releases](https://github.com/DEGSOL/HorizonManager/releases)
 
 ## Funktionen
 
-- RSS, Telegram, Reddit und Hacker News, Bewertungsprofile, Titelbilder und zusätzliche Artikelinformationen auf Abruf.
-- Manueller Start, Start nach Wochentagen oder in festen Intervallen ab einer Uhrzeit. Der Zeitplan läuft auf dem VPS.
-- Feed mit Suche, Filtern und ungelesenen Artikeln, Favoriten, Archiv und heruntergeladenen Ausgaben zum Offline-Lesen.
-- Aktivitätsprotokoll und verschlüsselte Sicherungen der Telefon- und Servereinstellungen.
+- VPS-Verwaltung mit SSH-Passwort oder Schlüssel, SHA-256-Fingerprint-Prüfung, Installation und Aktualisierung des Agenten.
+- Quellen wie RSS, Telegram, Reddit und Hacker News sowie Verarbeitungsprofile.
+- KI-Anbieter, Modelle und API-Schlüssel; OpenRouter- und UnoRouter-Kataloge; ChatGPT-Anmeldung, sofern verfügbar.
+- Manuelle oder geplante Digests, Feed, Archiv, Suche, Filter, Favoriten und Offline-Lesen.
+- Aufgabenprotokolle, Diagnose, Token-Statistiken sofern gemeldet, Aufgabenabbruch und Konfigurations-Rollback.
+- Verschlüsselte Backups lokaler Hovq-Daten und der VPS-Einstellungen.
 
-## Installation und erste Ausgabe
+## Funktionsweise
 
-**Zur Installation genügt ein eigener VPS mit Ubuntu Server 24.04 LTS oder Debian 12 und SSH-Zugang.** Verbinden Sie sich in Hovq mit dem VPS und bestätigen Sie die Installation. Die App installiert Horizon, den Agenten und die benötigten Abhängigkeiten automatisch.
+Hovq prüft den SSH-Fingerprint und tunnelt standardmäßig zu `127.0.0.1:18777` auf dem VPS. Der Agent-Port muss nicht öffentlich sein. Der Agent (FastAPI/SQLite) verwaltet API, Konfiguration, Geheimnisse, Protokolle, Warteschlange und Zeitplan und startet Horizon in einem separaten Worker. Hovq synchronisiert fertige Ausgaben und speichert Seiten für Offline-Lesen. HTTPS ist über einen eigenen Reverse Proxy und TLS möglich.
 
-1. Installieren Sie die APK auf Android 8.0 oder neuer. Bereiten Sie einen VPS mit Ubuntu Server 24.04 LTS oder Debian 12, systemd, SSH und Zugriff auf Paketquellen des Betriebssystems, GitHub und PyPI vor. Das Installationsprogramm prüft die Architektur sowie mindestens 432 MiB RAM und 1,5 GiB freien Speicherplatz. Die Verarbeitung kann mehr Ressourcen benötigen.
-2. Fügen Sie den Server in Hovq hinzu, geben Sie ein SSH-Passwort ein oder wählen Sie einen privaten Schlüssel. Prüfen Sie den Fingerabdruck im Kundenportal Ihres Anbieters. SSH muss die Weiterleitung zu `127.0.0.1:18777` auf dem VPS erlauben. Bestätigen Sie die Installation und geben Sie bei Bedarf das sudo-Passwort ein. Eine Verbindung zu einem vorhandenen Agenten ist ebenfalls möglich.
-3. Legen Sie KI-Anbieter, Modell und API-Schlüssel fest. Für OpenRouter und UnoRouter lässt sich der Modellkatalog in der App laden. Fügen Sie eine Quelle hinzu, wählen Sie ein Verarbeitungsprofil und starten Sie die Sammlung.
-4. Öffnen Sie die Ausgabe im Feed. Den Zeitplan legen Sie in den Nachrichteneinstellungen fest, die Ausgabesprache in den KI-Einstellungen. Oberfläche und Ausgaben unterstützen alle oben aufgeführten Sprachen.
+## Voraussetzungen und Installation
 
-## Benachrichtigungen und Updates
+- Android 8.0 oder neuer.
+- VPS mit Ubuntu Server 24.04 LTS oder Debian 12, x86_64/ARM64, systemd und SSH.
+- Zugriff auf OS-Repositories, GitHub und PyPI. Der Installer prüft mindestens 432 MiB RAM und 1,5 GiB freien Speicher; dies garantiert keine ausreichende Leistung.
+- Docker und Domain sind beim SSH-Tunnel nicht erforderlich.
 
-Aktivieren Sie Benachrichtigungen unter **Einstellungen → Oberfläche → Benachrichtigungen** und erlauben Sie sie in Android. Hovq hält eine direkte Verbindung zum VPS über SSH oder das eingerichtete HTTPS aufrecht. Android zeigt während der Überwachung eine stille Dienstbenachrichtigung. Für fertige Ausgaben erscheint eine eigene Meldung. Nach einem Verbindungsabbruch verbindet sich Hovq erneut und prüft auf neue Ausgaben.
+1. APK aus dem [neuesten Release](https://github.com/DEGSOL/HorizonManager/releases/latest) installieren.
+2. VPS in Hovq mit Adresse, SSH-Port und Benutzer hinzufügen. Passwort oder privaten Schlüssel wählen.
+3. SHA-256-Fingerprint mit dem Wert im Provider-Panel vergleichen. Unbekannte Schlüssel nicht akzeptieren.
+4. Installation bestätigen und bei Bedarf sudo-Passwort eingeben. Hovq überträgt Dateien per SFTP und richtet systemd, Horizon und Abhängigkeiten ein. SSH muss die Weiterleitung zu `127.0.0.1:18777` erlauben. Vorhandene Agenten können ohne Neuinstallation verbunden werden.
+5. Unter **Einstellungen → KI-Verarbeitung** Anbieter und Modell wählen, API-Schlüssel hinterlegen oder – falls verfügbar – ChatGPT anmelden. Modellkatalog laden und gespeichertes Modell testen.
+6. Unter **Nachrichten und Quellen** RSS, Telegram oder eine andere verfügbare Quelle hinzufügen und ein Profil wählen.
+7. Sammlung starten, Fortschritt im Journal prüfen und den fertigen Digest im Feed öffnen.
+8. Wochentage oder Intervall und Startzeit festlegen. Der Zeitplan läuft auf dem VPS, auch wenn Hovq geschlossen ist.
 
-Die APK lässt sich über Hovq 0.4.5–0.5.8 mit demselben Zertifikat installieren. Für 0.4.4 und älter ist eine Neuinstallation erforderlich. Aktualisieren Sie auf einem vorhandenen VPS den Agenten in Hovq auf 0.1.20. Er erkennt unterschiedlich formulierte Berichte über dasselbe Ereignis auch bei Anreicherung auf Abruf. Die Einstellung zur thematischen Deduplizierung des Profils gilt weiterhin.
+## KI, Benachrichtigungen und Backups
 
-## Aus dem Quellcode bauen
+Profile unterstützen ausführliche oder einzeilige Nachrichtentexte. Für die erste Bewertung werden bis zu 2.000 Zeichen, für die Anreicherung bis zu 8.000 Zeichen verwendet. Tokenzahlen erscheinen nur, wenn der Anbieter sie meldet.
 
-Verwenden Sie JDK 17 oder 21, Android SDK 36 und Build Tools 36.0.0. Setzen Sie den SDK-Pfad über `ANDROID_HOME` oder `android/local.properties`.
+Benachrichtigungen unter **Einstellungen → Oberfläche → Benachrichtigungen** aktivieren und Android-Berechtigung erteilen. Bei Verbindungsverlust verbindet sich Hovq erneut; WorkManager führt Ersatzprüfungen aus.
+
+Hovq 1.0.1 kann mit gleichem Zertifikat über 0.4.5–1.0.0 installiert werden; ältere Versionen benötigen eine Neuinstallation. App 1.0.0/1.0.1 enthält Agent 0.1.26. Lokale und VPS-Backups sind getrennt und verschlüsselt; das VPS-Backup ist kein vollständiges Systemabbild. Port 18777 nicht öffentlich freigeben.
+
+## Quellcode
+
+JDK 17 oder 21, Android SDK 36 und Build Tools 36.0.0:
 
 ```bash
 cd android
 ./gradlew :app:assembleRelease :app:testReleaseUnitTest :app:lintRelease
 ```
 
-Für einen signierten Build setzen Sie die Variablen
+Signaturvariablen: `HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`.
 
-`HM_RELEASE_KEYSTORE`, `HM_RELEASE_KEY_ALIAS`, `HM_RELEASE_STORE_PASSWORD`, `HM_RELEASE_KEY_PASSWORD`
-
-[Quellcode der App und des Agenten für diese Version](https://github.com/DEGSOL/HorizonManager/tree/v0.5.9) · [Architektur und API](https://github.com/DEGSOL/HorizonManager/blob/v0.5.9/docs/ARCHITECTURE.md) · [Tests](https://github.com/DEGSOL/HorizonManager/blob/v0.5.9/docs/TESTING.md)
+[Architektur](../../docs/ARCHITECTURE.md) · [Tests](../../docs/TESTING.md) · [Upstream](../../docs/UPSTREAM.md) · [Prüfung](../../docs/VERIFICATION.md)
