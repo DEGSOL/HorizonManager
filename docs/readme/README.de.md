@@ -1,14 +1,14 @@
 # Hovq 1.0.1
 
 <p align="center">
-  <img src="docs/readme/hovq.png" width="180" alt="Hovq">
+  <img src="hovq.png" width="180" alt="Hovq">
 </p>
 
 <p align="center">
-  <img src="docs/readme/feed.jpg" width="180" alt="Feed">
-  <img src="docs/readme/news_card.jpg" width="180" alt="News card">
-  <img src="docs/readme/mark.jpg" width="180" alt="Mark">
-  <img src="docs/readme/settings.jpg" width="180" alt="Settings">
+  <img src="feed.jpg" width="180" alt="Feed">
+  <img src="news_card.jpg" width="180" alt="News card">
+  <img src="mark.jpg" width="180" alt="Mark">
+  <img src="settings.jpg" width="180" alt="Settings">
 </p>
 
 [Русский](../../README.md) · [English](README.en.md) · **Deutsch** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh.md) · [Қазақша](README.kk.md) · [Татарча](README.tt.md)
